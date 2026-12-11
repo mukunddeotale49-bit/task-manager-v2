@@ -105,7 +105,7 @@ kubectl rollout status deployment/backend -n task-manager --timeout=300s
 ```
 
 Delete the temporary client when finished:
-
+## THis can show bugs in end deployment 
 ```bash
 kubectl delete pod mysql-client --ignore-not-found
 ```
