@@ -15,7 +15,7 @@ spec:
     spec:
       containers:
         - name: backend
-          image: YOUR_REGISTRY/task-manager-backend:v2
+          image: mukunddeo9325/task-manager-backend:v2
           ports:
             - containerPort: 5000
           readinessProbe:

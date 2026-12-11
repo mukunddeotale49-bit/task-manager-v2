@@ -15,7 +15,7 @@ spec:
     spec:
       containers:
         - name: frontend
-          image: YOUR_REGISTRY/task-manager-frontend:v2
+          image: mukunddeo9325/task-manager-frontend:v2
           ports:
             - containerPort: 80
           readinessProbe:
