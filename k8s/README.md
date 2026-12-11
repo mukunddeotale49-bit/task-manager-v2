@@ -39,13 +39,11 @@ kubectl exec -it mysql-client -- mysql -h "$DB_HOST" -u "$DB_USER" -p -e 'USE ta
 ```
 
 ## 4. Apply namespace, ConfigMap and Secret
-
+### upadate secret.example.yaml file Fist before apply 
 ```bash
 kubectl apply -f k8s/namespace.yaml
 kubectl apply -f k8s/configmap.yaml
-read -r -s -p 'Enter RDS password: ' DB_PASSWORD; echo
-kubectl create secret generic task-db -n task-manager --from-literal=DB_HOST="$DB_HOST" --from-literal=DB_USER="$DB_USER" --from-literal=DB_PASSWORD="$DB_PASSWORD" --dry-run=client -o yaml | kubectl apply -f -
-unset DB_PASSWORD
+kubectl apply -f k8s/secret.example.yaml
 ```
 
 If you already prepared a correct local Secret manifest, apply that instead of creating the Secret above. Do not apply `secret.example.yaml` with placeholder values or commit real credentials. Avoid `kubectl apply -f k8s/` because it also applies the example Secret.
